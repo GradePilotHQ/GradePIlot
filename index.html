@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Grade Calculator & Final Exam Calculator | GradePath</title>
+
+  <meta name="description" content="Free grade calculator and final exam calculator. Find out what grade you need to pass instantly using weighted averages.">
+
+  <meta name="keywords" content="grade calculator, final exam calculator, what grade do i need, weighted grade calculator, pass calculator">
+
+  <meta name="robots" content="index, follow">
+</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GradePath</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="logo.png" type="image/png">
+<style>
+:root{
+  --bg:#0b1220;
+  --card:#111a2e;
+  --card2:#0f172a;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --accent:#4f7cff;
+  --accent2:#22c55e;
+  --radius:14px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== HEADER ===== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 24px;
+  background:rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* ===== BOTTOM TWO-COLUMN SECTION ===== */
+.bottom-content{
+  display:flex;
+  gap:20px;
+  padding:40px 20px;
+  background:white;
+}
+
+.bottom-box{
+  flex:1;
+  background:#f8fafc;
+  padding:20px;
+  border-radius:12px;
+  color:#0f172a;
+  box-shadow: 0 10px 25px rgba(182, 50, 17, 0.2);
+}
+.bottom-box{
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bottom-box:hover{
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 
+    0 15px 35px rgba(0,0,0,0.25),
+    0 0 20px rgba(59,130,246,0.3);
+  cursor: pointer;
+}
+
+/* MOBILE FIX */
+@media(max-width:700px){
+  .bottom-content{
+    flex-direction:column;
+  }
+}
+.logo{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
+.brand h1{
+  font-size:18px;
+  margin:0;
+  font-weight:600;
+}
+
+header .subtitle{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ===== LAYOUT ===== */
+.container{
+  padding:20px;
+}
+.about{
+  text-align: center;
+}
+.bottom-content p{
+  color:rgb(51, 48, 206);
+
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:var(--radius);
+  padding:16px;
+}
+
+.card h2{
+  margin-top:0;
+  font-size:18px;
+}
+
+
+p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* ===== INPUTS ===== */
+input{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:var(--card2);
+  color:var(--text);
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+  font-weight:500;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+/* ===== PROGRESS ===== */
+.progress{
+  height:8px;
+  background:#1e293b;
+  border-radius:20px;
+  margin-top:10px;
+  overflow:hidden;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:var(--accent2);
+}
+
+/* ===== TABLE ===== */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+td{
+  padding:4px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  header{
+    justify-content:center;
+    text-align:center;
+  }
+
+  .brand{
+    justify-content:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logo.png" class="logo">
+    <h1>GradePath</h1>
+  </div>
+  <div class="subtitle">Grade Calculator System</div>
+</header>
+
+<div class="container">
+
+  <div class="grid">
+
+    <!-- PASS CALC -->
+    <div class="card">
+      <h2>Can I Still Pass?</h2>
+
+      <input id="current" placeholder="Current Grade">
+      <input id="target" placeholder="Target Grade">
+      <input id="remaining" placeholder="Remaining %">
+
+      <button onclick="resetCalc()">Reset</button>
+
+      <div id="result" class="result"></div>
+      <div class="progress"><div id="bar" class="progress-bar"></div></div>
+    </div>
+
+    <!-- INFO -->
+    <div class="card">
+      <h2>How It Works</h2>
+      <p>
+        This tool calculates the minimum score required on remaining assessments to reach your target grade using weighted averages.
+      </p>
+    </div>
+
+    <!-- GRADE CALC -->
+    <div class="card">
+      <h2>Grade Calculator</h2>
+
+      <table id="rows">
+        <tr>
+          <td><input placeholder="Assignment"></td>
+          <td><input placeholder="Grade"></td>
+          <td><input placeholder="Weight %"></td>
+        </tr>
+      </table>
+
+      <button onclick="addRow()">+ Add Row</button>
+
+      <div id="gc-result" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- SCALE -->
+    <div class="card">
+      <h2>Grading Scale</h2>
+      <p>Editable scale system</p>
+
+      <table class="table">
+        <tr><td>A+</td><td><input id="Aplus" value="97"></td></tr>
+        <tr><td>A</td><td><input id="A" value="93"></td></tr>
+        <tr><td>A-</td><td><input id="Aminus" value="90"></td></tr>
+        <tr><td>B+</td><td><input id="Bplus" value="87"></td></tr>
+        <tr><td>B</td><td><input id="B" value="83"></td></tr>
+        <tr><td>B-</td><td><input id="Bminus" value="80"></td></tr>
+        <tr><td>C+</td><td><input id="Cplus" value="77"></td></tr>
+        <tr><td>C</td><td><input id="C" value="73"></td></tr>
+        <tr><td>C-</td><td><input id="Cminus" value="70"></td></tr>
+        <tr><td>D+</td><td><input id="Dplus" value="67"></td></tr>
+        <tr><td>D</td><td><input id="D" value="63"></td></tr>
+        <tr><td>D-</td><td><input id="Dminus" value="60"></td></tr>
+        <tr><td>F</td><td><input id="F" value="50"></td></tr> 
+      </table>
+    </div>
+
+  </div>
+</div>
+<div class="bottom-content">
+
+  <div class="bottom-box">
+    <h2 class="about">About This Grade Calculator</h2>
+    <p class="p">
+      This grade calculator helps you calculate your final grade using weighted averages.
+      Enter your scores and weights to instantly see your results.
+    </p>
+
+    <h2>How It Works</h2>
+    <p class="p">
+      The calculator multiplies each grade by its weight and computes a weighted average.
+      You can also find the score needed on remaining work to reach your target grade.
+    </p>
+  </div>
+
+  <div class="bottom-box">
+    <h2 class="about">Frequently Asked Questions</h2>
+
+    <h3>What grade do I need to pass?</h3>
+    <p class="p">Enter your current grade, target, and remaining percentage.</p>
+
+    <h3>How are grades calculated?</h3>
+    <p class="p">Grades use a weighted average system based on assignment percentages.</p>
+
+    <h3>Can I use letter grades?</h3>
+    <p class="p">Yes, you can enter A, B+, C- or numeric values.</p>
+  </div>
+
+</div>
+
+</body>
+<script>
+
+/* ================= PASS CALCULATOR ================= */
+
+function calculate(){
+  let c = parseFloat(current.value);
+  let t = parseFloat(target.value);
+  let r = parseFloat(remaining.value);
+
+  if(isNaN(c) || isNaN(t) || isNaN(r) || r <= 0){
+    result.innerText = "";
+    result.style.display = "none";
+    bar.style.width = "0%";
+    return;
+  }
+
+  let needed = (t - c * (1 - r / 100)) / (r / 100);
+
+  result.style.display = "block";
+
+  if(needed > 100){
+    result.innerText = "Impossible to reach target";
+    bar.style.width = "100%";
+    return;
+  }
+
+  if(needed < 0){
+    result.innerText = "You are already safe";
+    bar.style.width = "0%";
+    return;
+  }
+
+  result.innerText = "You need " + needed.toFixed(1) + "%";
+  bar.style.width = Math.min(Math.max(needed, 0), 100) + "%";
+}
+
+function resetCalc(){
+  current.value = '';
+  target.value = '';
+  remaining.value = '';
+  result.style.display = 'none';
+  result.innerText = '';
+  bar.style.width = '0%';
+}
+
+/* ================= GRADE SYSTEM ================= */
+
+function getGradeMap(){
+  return {
+    "A+": parseFloat(Aplus.value),
+    "A": parseFloat(A.value),
+    "A-": parseFloat(Aminus.value),
+    "B+": parseFloat(Bplus.value),
+    "B": parseFloat(B.value),
+    "B-": parseFloat(Bminus.value),
+    "C+": parseFloat(Cplus.value),
+    "C": parseFloat(C.value),
+    "C-": parseFloat(Cminus.value),
+    "D+": parseFloat(Dplus.value),
+    "D": parseFloat(D.value),
+    "D-": parseFloat(Dminus.value),
+    "F": parseFloat(F.value)
+  };
+}
+
+function parseGrade(v){
+  if(!v) return NaN;
+
+  v = v.toString().trim().toUpperCase();
+
+  // numeric grade
+  if(!isNaN(v)) return parseFloat(v);
+
+  let map = getGradeMap();
+  return map[v] ?? NaN;
+}
+
+/* ================= GRADE CALCULATOR ================= */
+
+function addRow(){
+  const table = document.getElementById("rows");
+
+  const tr = document.createElement("tr");
+
+  tr.innerHTML = `
+    <td><input placeholder="Assignment"></td>
+    <td><input placeholder="Grade (A or 90)"></td>
+    <td><input placeholder="Weight %"></td>
+  `;
+
+  table.appendChild(tr);
+}
+
+function calcGrade(){
+  let rows = document.querySelectorAll("#rows tr");
+
+  let total = 0;
+  let weightSum = 0;
+
+  rows.forEach((row, index) => {
+    let inputs = row.querySelectorAll("input");
+
+    let grade = parseGrade(inputs[1].value);
+    let weight = parseFloat(inputs[2].value);
+
+    // skip invalid rows instead of silently corrupting result
+    if(isNaN(grade) || isNaN(weight) || weight < 0){
+      return;
+    }
+
+    total += grade * weight;
+    weightSum += weight;
+  });
+
+  if(weightSum === 0){
+    gcResult.innerText = "Enter valid data";
+    return;
+  }
+
+  let finalGrade = total / weightSum;
+
+  gcResult.innerText = "Final Grade: " + finalGrade.toFixed(2) + "%";
+}
+
+/* ================= LIVE UPDATES (SAFE) ================= */
+
+// keep your original behavior but make it stable
+document.addEventListener("input", function(){
+  try{
+    calculate();
+    calcGrade();
+  }catch(e){
+    // fail silently but prevent crash
+    console.log("Calculation error:", e);
+  }
+});
+
+</script>
+</html>
